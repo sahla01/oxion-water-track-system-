@@ -1,0 +1,896 @@
+/* Shared credit-payment page styles (oxp-) - Customers Credit Payment & Outside Salesman Credit Payment */
+/* ================= Customer credit payment (oxp-) ================= */
+.oxp {
+    --oxp-brand: #c2185b;
+    --oxp-brand-2: #ff4f8b;
+    --oxp-green: #0f9d63;
+    --oxp-water: #1f8de8;
+    --oxp-ink: #14233a;
+    --oxp-muted: #7a8aa0;
+    --oxp-border: #e8eef5;
+}
+
+.oxp .page-header .oxp-sub {
+    margin: 4px 0 0 52px;
+    font-size: 13px;
+    color: var(--oxp-muted);
+}
+
+.oxp-anim {
+    animation: oxpUp .5s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes oxpUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.oxp-step {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--oxp-border);
+    border-radius: 20px;
+    box-shadow: 0 12px 32px -24px rgba(20, 35, 58, .45);
+    padding: 18px 20px 8px;
+    margin-bottom: 16px;
+    transition: border-color .2s, opacity .2s;
+}
+
+.oxp-step.locked {
+    opacity: .55;
+    pointer-events: none;
+}
+
+.oxp-step-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.oxp-step-num {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 auto;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, var(--oxp-brand), var(--oxp-brand-2));
+    box-shadow: 0 8px 16px -8px rgba(194, 24, 91, .8);
+}
+
+.oxp-step.done .oxp-step-num {
+    background: linear-gradient(135deg, #0b7a4d, var(--oxp-green));
+    box-shadow: 0 8px 16px -8px rgba(15, 157, 99, .8);
+}
+
+.oxp-step-head h5 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--oxp-ink);
+}
+
+.oxp-step-head small {
+    display: block;
+    font-size: 12.5px;
+    color: var(--oxp-muted);
+}
+
+.oxp-field {
+    margin-bottom: 14px;
+}
+
+.oxp-field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #3a4d68;
+    margin-bottom: 6px;
+}
+
+.oxp-field label .req {
+    color: #e11d48;
+}
+
+.oxp-input {
+    position: relative;
+}
+
+.oxp-input>i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 17px;
+    color: #94a6bd;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.oxp .oxp-input .form-control,
+.oxp .oxp-input .form-select {
+    height: 44px;
+    border-radius: 12px;
+    border: 1.5px solid #e3eaf3;
+    background-color: #fbfdff;
+    padding-left: 40px;
+    font-size: 14px;
+    color: var(--oxp-ink);
+}
+
+.oxp .oxp-input .form-control:focus,
+.oxp .oxp-input .form-select:focus {
+    background-color: #fff;
+    border-color: var(--oxp-brand);
+    box-shadow: 0 0 0 4px rgba(194, 24, 91, .1);
+}
+
+.oxp .oxp-input:focus-within>i {
+    color: var(--oxp-brand);
+}
+
+/* select2 skin */
+.oxp .select2-container .select2-selection--single {
+    height: 48px;
+    border-radius: 14px;
+    border: 1.5px solid #e3eaf3;
+    background: #fbfdff;
+    display: flex;
+    align-items: center;
+    padding-left: 34px;
+}
+
+.oxp .select2-container--open .select2-selection--single,
+.oxp .select2-container--focus .select2-selection--single {
+    border-color: var(--oxp-brand);
+    box-shadow: 0 0 0 4px rgba(194, 24, 91, .1);
+}
+
+.oxp .select2-container .select2-selection__rendered {
+    font-size: 14.5px;
+    color: var(--oxp-ink);
+    padding-left: 8px;
+}
+
+.oxp .select2-container .select2-selection__arrow {
+    height: 46px;
+    right: 8px;
+}
+
+.oxp-cust-search {
+    position: relative;
+}
+
+.oxp-cust-search>i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: #94a6bd;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.select2-dropdown {
+    border-radius: 12px !important;
+    border-color: #e3eaf3 !important;
+    overflow: hidden;
+    box-shadow: 0 20px 40px -16px rgba(20, 35, 58, .3);
+}
+
+.select2-results__option--highlighted {
+    background: var(--oxp-brand, #c2185b) !important;
+}
+
+/* selected customer */
+.oxp-cust {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 12px 0 10px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fff5f9, #f1f7ff);
+    border: 1px solid #f3dbe6;
+    animation: oxpUp .35s ease both;
+}
+
+.oxp-avatar {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 auto;
+    border-radius: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, var(--oxp-brand), var(--oxp-brand-2));
+}
+
+.oxp-cust-info {
+    flex: 1 1 180px;
+    min-width: 0;
+}
+
+.oxp-cust-info b {
+    display: block;
+    font-size: 15px;
+    color: var(--oxp-ink);
+}
+
+.oxp-cust-info span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    color: var(--oxp-muted);
+    margin-right: 10px;
+}
+
+.oxp-cust-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--oxp-water);
+    background: #fff;
+    border: 1px solid #d7e7f8;
+}
+
+.oxp-cust-link:hover {
+    color: #fff;
+    background: var(--oxp-water);
+}
+
+/* payment rows */
+.oxp-pay-row {
+    position: relative;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid var(--oxp-border);
+    background: #fbfcfe;
+    margin-bottom: 12px;
+    animation: oxpUp .3s ease both;
+}
+
+.oxp-pay-row-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #4a5d78;
+}
+
+.oxp-del {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    border: 1px solid #fbd0da;
+    background: #fff;
+    color: #e11d48;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+}
+
+.oxp-del:hover {
+    color: #fff;
+    background: #e11d48;
+}
+
+.oxp-modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.oxp-mode {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1.5px solid #e3eaf3;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4a5d78;
+    transition: all .18s;
+}
+
+.oxp-mode i {
+    font-size: 16px;
+    color: var(--c);
+}
+
+.oxp-mode:hover {
+    border-color: var(--c);
+}
+
+.oxp-mode.active {
+    color: #fff;
+    background: var(--c);
+    border-color: var(--c);
+    box-shadow: 0 8px 16px -10px var(--c);
+}
+
+.oxp-mode.active i {
+    color: #fff;
+}
+
+.oxp-amount {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.oxp-amount .oxp-input {
+    flex: 1;
+}
+
+.oxp-amount .oxp-input>b {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    font-weight: 800;
+    color: #94a6bd;
+}
+
+.oxp .oxp-amount .form-control {
+    padding-left: 42px;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.oxp-quick {
+    height: 44px;
+    padding: 0 12px;
+    border-radius: 12px;
+    border: 1px dashed #b9d9c9;
+    background: #f0fbf6;
+    color: var(--oxp-green);
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.oxp-quick:hover {
+    background: var(--oxp-green);
+    color: #fff;
+    border-style: solid;
+}
+
+.oxp-add {
+    width: 100%;
+    height: 44px;
+    border-radius: 14px;
+    border: 1.5px dashed #d6e1ee;
+    background: #fff;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--oxp-water);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    transition: all .2s;
+}
+
+.oxp-add:hover {
+    border-color: var(--oxp-water);
+    background: #f1f7ff;
+}
+
+/* summary */
+.oxp-summary {
+    position: sticky;
+    top: 84px;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--oxp-border);
+    box-shadow: 0 20px 44px -28px rgba(20, 35, 58, .55);
+    margin-bottom: 20px;
+}
+
+.oxp-sum-top {
+    position: relative;
+    padding: 20px;
+    color: #fff;
+    background:
+        radial-gradient(300px 160px at 100% 0%, rgba(95, 212, 255, .35), transparent 70%),
+        linear-gradient(135deg, #14233a, #233f66);
+}
+
+.oxp-sum-top.due {
+    background:
+        radial-gradient(300px 160px at 100% 0%, rgba(255, 79, 139, .35), transparent 70%),
+        linear-gradient(135deg, #7a0f3a, #c2185b);
+}
+
+.oxp-sum-top span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: .85;
+}
+
+.oxp-sum-top h3 {
+    margin: 6px 0 0;
+    font-size: clamp(26px, 2.6vw, 34px);
+    font-weight: 800;
+    color: #fff;
+}
+
+.oxp-sum-top h3 small {
+    font-size: 14px;
+    opacity: .75;
+    margin-right: 4px;
+}
+
+.oxp-sum-body {
+    padding: 16px 20px 20px;
+}
+
+.oxp-sum-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 13.5px;
+    color: #4a5d78;
+}
+
+.oxp-sum-line b {
+    font-size: 15px;
+    color: var(--oxp-ink);
+}
+
+.oxp-sum-line.paid b {
+    color: var(--oxp-green);
+}
+
+.oxp-sum-line.left b {
+    color: var(--oxp-brand);
+}
+
+.oxp-progress {
+    height: 10px;
+    border-radius: 10px;
+    background: #edf1f6;
+    overflow: hidden;
+    margin: 6px 0 4px;
+}
+
+.oxp-progress span {
+    display: block;
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #0b7a4d, #22c55e);
+    transition: width .5s cubic-bezier(.2, .8, .2, 1);
+}
+
+.oxp-progress.over span {
+    background: linear-gradient(90deg, #e11d48, #fb7185);
+}
+
+.oxp-progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--oxp-muted);
+}
+
+.oxp-split {
+    margin: 12px 0 4px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #f8fafd;
+}
+
+.oxp-split div {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: #4a5d78;
+    padding: 3px 0;
+}
+
+.oxp-check {
+    list-style: none;
+    margin: 14px 0;
+    padding: 0;
+}
+
+.oxp-check li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 0;
+    font-size: 13px;
+    color: var(--oxp-muted);
+}
+
+.oxp-check li i {
+    font-size: 17px;
+    color: #c9d5e3;
+}
+
+.oxp-check li.ok {
+    color: var(--oxp-ink);
+}
+
+.oxp-check li.ok i {
+    color: var(--oxp-green);
+}
+
+.oxp-check li.bad {
+    color: #e11d48;
+}
+
+.oxp-check li.bad i {
+    color: #e11d48;
+}
+
+.oxp-btn {
+    width: 100%;
+    height: 50px;
+    border: 0;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #0b7a4d, var(--oxp-green));
+    box-shadow: 0 14px 26px -14px rgba(15, 157, 99, .9);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform .15s, opacity .2s;
+}
+
+.oxp-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+}
+
+.oxp-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.oxp-reset {
+    width: 100%;
+    height: 42px;
+    margin-top: 8px;
+    border-radius: 12px;
+    border: 1px solid #e3eaf3;
+    background: #f3f6fa;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #4a5d78;
+}
+
+.oxp-spin {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, .45);
+    border-top-color: #fff;
+    animation: oxpSpin .7s linear infinite;
+}
+
+@keyframes oxpSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.oxp-hint {
+    text-align: center;
+    padding: 26px 12px;
+    color: var(--oxp-muted);
+    font-size: 13.5px;
+}
+
+.oxp-hint i {
+    display: block;
+    font-size: 36px;
+    color: #c9d5e3;
+    margin-bottom: 6px;
+}
+
+@media (max-width: 991.98px) {
+    .oxp-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .oxp .page-header .oxp-sub {
+        margin-left: 0;
+    }
+
+    .oxp-step {
+        padding: 14px 14px 4px;
+        border-radius: 16px;
+    }
+
+    .oxp-mode {
+        flex: 1 1 calc(50% - 8px);
+        justify-content: center;
+    }
+}
+
+/* ---------- compact density ---------- */
+.oxp .page-header {
+    padding: 12px 18px;
+    margin-bottom: 14px;
+}
+
+.oxp .page-header .page-title {
+    font-size: 17px;
+}
+
+.oxp .page-header .page-title::before {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+.oxp .page-header .oxp-sub {
+    margin: 2px 0 0 44px;
+    font-size: 12px;
+}
+
+.oxp .row {
+    --bs-gutter-x: 14px;
+}
+
+.oxp-step {
+    padding: 12px 14px 2px;
+    margin-bottom: 10px;
+    border-radius: 16px;
+}
+
+.oxp-step-head {
+    margin-bottom: 10px;
+    gap: 10px;
+}
+
+.oxp-step-num {
+    width: 26px;
+    height: 26px;
+    font-size: 12.5px;
+    border-radius: 8px;
+}
+
+.oxp-step-head h5 {
+    font-size: 14px;
+}
+
+.oxp-step-head small {
+    display: inline;
+    margin-left: 6px;
+    font-size: 11.5px;
+}
+
+.oxp-step-head>div {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+}
+
+.oxp-field {
+    margin-bottom: 10px;
+}
+
+.oxp-field label {
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.oxp .oxp-input .form-control,
+.oxp .oxp-input .form-select {
+    height: 38px;
+    padding-left: 36px;
+    font-size: 13.5px;
+    border-radius: 10px;
+}
+
+.oxp-input>i {
+    left: 12px;
+    font-size: 15px;
+}
+
+.oxp .select2-container .select2-selection--single {
+    height: 40px;
+    border-radius: 11px;
+}
+
+.oxp .select2-container .select2-selection__arrow {
+    height: 38px;
+}
+
+.oxp-cust {
+    margin: 2px 0 10px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    gap: 10px;
+}
+
+.oxp-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 13px;
+    border-radius: 10px;
+}
+
+.oxp-cust-info b {
+    font-size: 14px;
+}
+
+.oxp-cust-link {
+    height: 28px;
+    font-size: 12px;
+}
+
+.oxp-pay-row {
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border-radius: 12px;
+}
+
+.oxp-pay-row-head {
+    margin-bottom: 6px;
+    font-size: 12px;
+}
+
+.oxp-del {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+}
+
+.oxp-modes {
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.oxp-mode {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    border-radius: 8px;
+}
+
+.oxp-mode i {
+    font-size: 14px;
+}
+
+.oxp .oxp-amount .form-control {
+    padding-left: 38px;
+    font-size: 14.5px;
+}
+
+.oxp-amount .oxp-input>b {
+    left: 12px;
+    font-size: 11px;
+}
+
+.oxp-quick {
+    height: 38px;
+    padding: 0 10px;
+    font-size: 12px;
+    border-radius: 10px;
+}
+
+.oxp-add {
+    height: 36px;
+    font-size: 13px;
+    border-radius: 11px;
+    margin-bottom: 10px;
+}
+
+.oxp-hint {
+    padding: 14px 10px;
+    font-size: 13px;
+}
+
+.oxp-hint i {
+    font-size: 26px;
+}
+
+.oxp-summary {
+    border-radius: 18px;
+    top: 76px;
+}
+
+.oxp-sum-top {
+    padding: 14px 16px;
+}
+
+.oxp-sum-top h3 {
+    margin-top: 2px;
+    font-size: clamp(22px, 2.2vw, 28px);
+}
+
+.oxp-sum-body {
+    padding: 10px 16px 14px;
+}
+
+.oxp-sum-line {
+    padding: 5px 0;
+    font-size: 13px;
+}
+
+.oxp-sum-line b {
+    font-size: 14px;
+}
+
+.oxp-progress {
+    height: 8px;
+    margin: 4px 0 2px;
+}
+
+.oxp-split {
+    margin: 8px 0 2px;
+    padding: 6px 10px;
+}
+
+.oxp-check {
+    margin: 8px 0 10px;
+}
+
+.oxp-check li {
+    padding: 2px 0;
+    font-size: 12.5px;
+}
+
+.oxp-check li i {
+    font-size: 15px;
+}
+
+.oxp-btn {
+    height: 42px;
+    font-size: 14px;
+    border-radius: 12px;
+}
+
+.oxp-reset {
+    height: 36px;
+    margin-top: 6px;
+    font-size: 13px;
+    border-radius: 10px;
+}
